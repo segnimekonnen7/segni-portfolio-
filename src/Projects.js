@@ -1,60 +1,62 @@
 import React from 'react';
-import { FaGithub, FaPython, FaBriefcase, FaHospital, FaSync, FaExternalLinkAlt } from 'react-icons/fa';
-import { SiDocker, SiScikitlearn } from 'react-icons/si';
+import { FaGithub, FaPython, FaShieldAlt, FaBell, FaBriefcase, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
+import { SiDocker, SiFastapi, SiPostgresql, SiRedis } from 'react-icons/si';
 
 const techBadges = {
   Python: <FaPython title="Python" />,
   Docker: <SiDocker title="Docker" />,
-  'scikit-learn': <SiScikitlearn title="scikit-learn" />,
+  FastAPI: <SiFastapi title="FastAPI" />,
+  PostgreSQL: <SiPostgresql title="PostgreSQL" />,
+  Redis: <SiRedis title="Redis" />,
 };
 
 const projects = [
   {
+    title: 'Class Seat Alerts — MNSU Course Notifier',
+    description: 'Background service that monitors class sections on the university\'s public course schedule and sends real-time alerts (Telegram/email) the moment a full section opens, so students can register before it fills again.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'Docker'],
+    github: null,
+    demo: null,
+    icon: <FaBell />,
+    metrics: ['Aug 2026', '24/7 polling', 'Idempotent alerts'],
+    features: [
+      '✅ Scheduled Celery + Redis workers poll section status 24/7',
+      '✅ Rate limiting, backoff, and idempotent notifications prevent duplicate alerts',
+      '✅ FastAPI interface to add, list, and remove watched sections',
+      '✅ Watch and status history persisted in PostgreSQL',
+      '✅ Deployed with Docker for continuous, always-on operation'
+    ]
+  },
+  {
+    title: 'Secure Transaction Monitoring System',
+    description: 'Fraud-detection backend that ingests banking transactions, scores each against 6 configurable rules to produce a risk score, and raises analyst alerts above a threshold. Guaranteed idempotent submissions with a client transaction ID and a unique database constraint so retried requests never double-process.',
+    tech: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JWT', 'Docker'],
+    github: null,
+    demo: null,
+    icon: <FaShieldAlt />,
+    metrics: ['Jul 2026', '54 tests', 'CI pipeline'],
+    features: [
+      '✅ Risk scoring across 6 configurable fraud rules',
+      '✅ Idempotent submissions via unique constraint on client transaction ID',
+      '✅ JWT auth with RBAC (Admin/Analyst/Viewer)',
+      '✅ Append-only audit logging with automatic secret redaction',
+      '✅ 54 unit/integration tests + GitHub Actions CI (Ruff, mypy, Pytest, Alembic checks)'
+    ]
+  },
+  {
     title: 'CareerTrack',
-    description: 'Full-stack job application tracker with spaCy NLP to extract skills from resumes and job descriptions, scoring match quality. Celery + Redis workers for follow-up reminders and analytics; 5 services orchestrated with Docker Compose.',
-    tech: ['FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'spaCy', 'Python'],
-    github: 'habit-loop',
-    demo: 'https://segnimekonnen7.github.io/segni-portfolio-/habit-loop-demo/index.html',
+    description: 'Full-stack job application tracker with spaCy NLP to extract skills from resumes and job descriptions, scoring match quality using a weighted formula across required and preferred skills.',
+    tech: ['FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'Python'],
+    github: null,
+    demo: null,
     icon: <FaBriefcase />,
     metrics: ['Feb 2026', 'Celery', 'pytest'],
     features: [
       '✅ spaCy NLP for skills extraction',
       '✅ Weighted match scoring (required & preferred skills)',
-      '✅ Celery + Redis background workers',
-      '✅ Docker Compose (5 services)',
+      '✅ Celery + Redis background workers for reminders and analytics',
+      '✅ 5 microservices orchestrated with Docker Compose, deployed to production',
       '✅ pytest coverage for auth and match scoring'
-    ]
-  },
-  {
-    title: 'EthioClinic',
-    description: 'Healthcare queue and scheduling system with REST APIs for patient registration, appointment scheduling, and real-time clinic queue tracking. Redis-backed queue management, JWT auth, and role-based access control.',
-    tech: ['FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'Python'],
-    github: 'habit-loop',
-    demo: 'https://segnimekonnen7.github.io/segni-portfolio-/',
-    icon: <FaHospital />,
-    metrics: ['Aug 2025', 'REST APIs', 'RBAC'],
-    features: [
-      '✅ Patient registration & appointment scheduling',
-      '✅ Real-time clinic queue tracking',
-      '✅ Redis-backed queue management',
-      '✅ JWT auth & role-based access control',
-      '✅ Containerized with Docker'
-    ]
-  },
-  {
-    title: 'Habit Loop',
-    description: 'Full-stack habit tracking app (FastAPI + Next.js/TypeScript) with check-in, count, and duration goal types; configurable schedules and streak grace logic. ML backend: RandomForestClassifier (~96% accuracy) for success prediction and reminder recommendations.',
-    tech: ['FastAPI', 'Next.js', 'PostgreSQL', 'scikit-learn', 'Docker', 'Python'],
-    github: 'habit-loop',
-    demo: 'https://segnimekonnen7.github.io/segni-portfolio-/habit-loop-demo/index.html',
-    icon: <FaSync />,
-    metrics: ['June 2025', '~96% accuracy', 'Render'],
-    features: [
-      '✅ Check-in, count, and duration goal types',
-      '✅ Configurable schedules & streak grace logic',
-      '✅ RandomForestClassifier on 6 behavioral features',
-      '✅ ~30% API response time improvement',
-      '✅ Deployed on Render via Docker'
     ]
   },
 ];
@@ -85,12 +87,18 @@ const ProjectCard = ({ title, description, tech, github, demo, githubUrl, icon, 
       ))}
     </div>
     <div className="project-links">
-      <a href={`${githubUrl}/${github}`} target="_blank" rel="noopener noreferrer" className="github-link">
-        <FaGithub /> View Code
-      </a>
-      <a href={demo} target="_blank" rel="noopener noreferrer" className="demo-link">
-        <FaExternalLinkAlt /> Live Demo
-      </a>
+      {github ? (
+        <a href={`${githubUrl}/${github}`} target="_blank" rel="noopener noreferrer" className="github-link">
+          <FaGithub /> View Code
+        </a>
+      ) : (
+        <span className="github-link disabled"><FaLock /> Code Private</span>
+      )}
+      {demo && (
+        <a href={demo} target="_blank" rel="noopener noreferrer" className="demo-link">
+          <FaExternalLinkAlt /> Live Demo
+        </a>
+      )}
     </div>
   </div>
 );
