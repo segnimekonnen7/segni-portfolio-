@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/segni-portfolio-/static/css/main.f3752e82.css",
-    "main.js": "/segni-portfolio-/static/js/main.f729a3ff.js",
+    "main.css": "/segni-portfolio-/static/css/main.c80c1614.css",
+    "main.js": "/segni-portfolio-/static/js/main.bd6bc669.js",
     "static/js/453.3178dc8c.chunk.js": "/segni-portfolio-/static/js/453.3178dc8c.chunk.js",
     "index.html": "/segni-portfolio-/index.html",
-    "main.f3752e82.css.map": "/segni-portfolio-/static/css/main.f3752e82.css.map",
-    "main.f729a3ff.js.map": "/segni-portfolio-/static/js/main.f729a3ff.js.map",
+    "main.c80c1614.css.map": "/segni-portfolio-/static/css/main.c80c1614.css.map",
+    "main.bd6bc669.js.map": "/segni-portfolio-/static/js/main.bd6bc669.js.map",
     "453.3178dc8c.chunk.js.map": "/segni-portfolio-/static/js/453.3178dc8c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f3752e82.css",
-    "static/js/main.f729a3ff.js"
+    "static/css/main.c80c1614.css",
+    "static/js/main.bd6bc669.js"
   ]
 }
