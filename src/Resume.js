@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Resume = () => (
-  <div className="resume">
+  <div className="resume" data-reveal>
     <div className="resume-header">
       <h2>Resume</h2>
       <a
@@ -13,62 +13,61 @@ const Resume = () => (
       </a>
     </div>
 
-    <section className="resume-block">
+    <section className="resume-block" data-reveal>
       <h3>Experience</h3>
       <div className="experience-list">
-        <div className="experience-item">
+        <div className="experience-item" data-reveal>
           <div className="experience-header">
-            <strong>Handshake AI — AI Engineer</strong>
-            <span className="experience-meta">Remote · Jul. 2026 – Present</span>
+            <strong>Handshake AI — AI Engineer (Contract, Part-Time)</strong>
+            <span className="experience-meta">Remote · July 2026 – Present</span>
           </div>
           <ul>
-            <li>Designed challenging benchmark tasks across software engineering, security systems, data analytics, computer vision, and 3D graphics, each with a reference implementation and automated grading pipeline.</li>
-            <li>Evaluated frontier AI coding agents by iteratively refining benchmarks to eliminate solution shortcuts and improve their ability to distinguish model capabilities on realistic engineering tasks.</li>
-            <li>Engineered secure grading infrastructure with hidden test cases, sandboxed execution, and anti-cheating safeguards, validating that correct solutions consistently passed while incorrect or blank submissions reliably failed.</li>
+            <li>Built an isolated sandbox harness that runs a fresh model against a candidate problem and diffs its output against a held-out reference solution, cutting evaluation turnaround from days to minutes.</li>
+            <li>Authored 6 evaluation problems measuring frontier AI coding agents across software engineering, time-series analysis, computer vision, 3D rendering, and access control; 3 were accepted into the production test set, where the best models failed all 5 attempts.</li>
+            <li>Hardened the grading pipeline against submissions that scored without solving the problem — closed a file-path shortcut to the hidden answer key and removed untrusted code execution — then verified both fixes with 9 adversarial mutations of my own reference solution.</li>
           </ul>
         </div>
-        <div className="experience-item">
+        <div className="experience-item" data-reveal>
           <div className="experience-header">
             <strong>Django Software Foundation — Open Source Software Developer</strong>
             <span className="experience-meta">Remote · Aug. 2025 – Oct. 2025</span>
           </div>
           <ul>
-            <li>Fixed a template parsing bug (PR #19944) in Django's core — invalid numeric literals now raise TemplateSyntaxError at parse time; validated against 1,500+ unit tests.</li>
-            <li>Improved Django ORM docs (PR #36657) with a how-to for custom Func, Lookup, and Transform; cross-linked reference and how-to pages for better discoverability.</li>
+            <li>Fixed a parser bug in Django's core template engine (PR #19944): malformed numeric literals (e.g. 1.1.1) now raise TemplateSyntaxError at parse time instead of failing silently; validated against 1,500+ unit tests with no regressions.</li>
+            <li>Took both contributions through Django's core-maintainer review process — ticket triage, patch iteration, and test-coverage requirements — working in an unfamiliar production codebase relied on by developers worldwide.</li>
+            <li>Wrote and merged an ORM how-to guide for custom Func, Lookup, and Transform (PR #36657), cross-linked to the reference documentation.</li>
           </ul>
         </div>
-        <div className="experience-item">
+        <div className="experience-item" data-reveal>
           <div className="experience-header">
             <strong>Minnesota State University — Machine Learning Research Assistant</strong>
             <span className="experience-meta">Mankato, MN · Oct. 2025 – May 2026</span>
           </div>
           <ul>
-            <li>Led a 4-person team to build a Python-based AutoML system for insurance prediction, reducing manual modeling time by ~45%.</li>
-            <li>Engineered preprocessing and model comparison pipelines with pandas and scikit-learn; evaluated 4 ML algorithms with ~8% accuracy improvement over baseline.</li>
-            <li>Containerized workflows with Docker, cutting environment setup time by ~40%.</li>
+            <li>Led a 4-person team building a benchmarking harness comparing 4 AutoML frameworks (AutoGluon, FLAML, H2O, LightAutoML) against 3 gradient-boosting libraries under identical stratified 5-fold splits, seeds, and time budgets.</li>
+            <li>Enforced leakage-free preprocessing with scikit-learn Pipelines fit only on training folds and reported mean ± SD with bootstrap 95% confidence intervals and paired significance tests, making every reported result independently reproducible.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section className="resume-block">
+    <section className="resume-block" data-reveal>
       <h3>Technical Skills</h3>
       <div className="skills-grid">
         <div className="skill-row"><strong>Languages:</strong> Python, JavaScript, SQL (PostgreSQL)</div>
-        <div className="skill-row"><strong>Backend:</strong> FastAPI, REST APIs, SQLAlchemy, Alembic, JWT, Celery, Docker, Redis, WebSockets</div>
-        <div className="skill-row"><strong>Frontend:</strong> React</div>
-        <div className="skill-row"><strong>Tools:</strong> Git, GitHub, GitHub Actions (CI/CD), Pytest, Linux, Render, AWS</div>
-        <div className="skill-row"><strong>Data & ML:</strong> pandas, NumPy, scikit-learn, RandomForestClassifier</div>
+        <div className="skill-row"><strong>Web &amp; Backend:</strong> FastAPI, REST APIs, SQLAlchemy, Alembic, React, Celery, Redis, WebSockets</div>
+        <div className="skill-row"><strong>Tools &amp; Cloud:</strong> Git, GitHub Actions (CI/CD), Pytest, Ruff, mypy, Docker, Linux, AWS</div>
+        <div className="skill-row"><strong>Data:</strong> pandas, NumPy, scikit-learn, Data Analysis and Visualization</div>
       </div>
     </section>
 
-    <section className="resume-block">
+    <section className="resume-block" data-reveal>
       <h3>Education</h3>
       <div className="education-item">
-        <strong>Bachelor of Science in Computer Information Science, Minor in Mathematics</strong>
-        <div className="education-meta">Minnesota State University, Mankato · Expected Dec. 2026</div>
+        <strong>Bachelor of Science in Computer Information Technology, Minor in Mathematics</strong>
+        <div className="education-meta">Minnesota State University, Mankato · Expected May 2027</div>
         <p className="education-details">Dean's List · Dean's Scholarship Recipient</p>
-        <em>Data Structures & Algorithms, Database Systems, Machine Learning, Linear Algebra, Web Development, Cloud Computing</em>
+        <em>Data Structures &amp; Algorithms, Database Systems, Cloud Computing, Web Development, Machine Learning, Linear Algebra</em>
       </div>
     </section>
   </div>
