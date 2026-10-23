@@ -36,7 +36,7 @@ const TECH = [
 const STATS = [
   { value: '6', label: 'eval problems authored' },
   { value: '2', label: 'Django PRs merged' },
-  { value: '117', label: 'tests in CI' },
+  { value: '260', label: 'tests in CI' },
   { value: '4', label: 'AutoML frameworks benchmarked' },
 ];
 
@@ -177,7 +177,7 @@ function App() {
 
       <section id="about" className="section">
         <h2 data-reveal>About</h2>
-        <p data-reveal>Computer Information Technology student with a Mathematics minor at Minnesota State University, Mankato, currently working as an AI Engineer at Handshake AI, where I design benchmark tasks and grading infrastructure used to evaluate frontier coding agents. I build scalable backend systems and full-stack applications with Python, FastAPI, and React, with open-source experience at the Django Software Foundation and ML research leadership at MSU.</p>
+        <p data-reveal>Computer Information Technology student with a Mathematics minor at Minnesota State University, Mankato, most recently a contract AI Engineer at Handshake AI, where I designed benchmark tasks and grading infrastructure used to evaluate frontier coding agents. I build scalable backend systems and full-stack applications with Python, FastAPI, and React, with open-source experience at the Django Software Foundation and ML research leadership at MSU.</p>
         <div className="learning-now" data-reveal>
           <span className="learning-now-label">Currently</span>
           Focused on production systems, REST APIs, and AI evaluation infrastructure.
