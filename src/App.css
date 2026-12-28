@@ -413,6 +413,7 @@ a { color: var(--accent); }
 }
 .experience-item ul { margin: 0; padding-left: 1.1rem; color: var(--txt-2); font-size: 0.94rem; }
 .experience-item li { margin-bottom: 0.55rem; }
+.experience-item li a { color: var(--accent); }
 .experience-item li::marker { color: var(--accent-2); }
 .experience-item li:last-child { margin-bottom: 0; }
 
@@ -491,7 +492,8 @@ a { color: var(--accent); }
 .project-card:hover::before { opacity: 1; }
 .project-card:hover { transform: translateY(-4px); }
 
-/* Two projects, equal weight, side by side. */
+/* Newest project spans the full row; the other two sit side by side. */
+.project-card:first-child { grid-column: 1 / -1; }
 .project-card { padding: 2.1rem; }
 .project-card .project-card-title { font-size: 1.22rem; }
 

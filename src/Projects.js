@@ -1,6 +1,6 @@
 import React from 'react';
-import { FaGithub, FaPython, FaShieldAlt, FaBell, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
-import { SiDocker, SiFastapi, SiPostgresql, SiRedis } from 'react-icons/si';
+import { FaGithub, FaPython, FaShieldAlt, FaBell, FaDatabase, FaLinux, FaExternalLinkAlt, FaLock } from 'react-icons/fa';
+import { SiDocker, SiFastapi, SiMariadb, SiPostgresql, SiRedis } from 'react-icons/si';
 
 const techBadges = {
   Python: <FaPython title="Python" />,
@@ -8,41 +8,53 @@ const techBadges = {
   FastAPI: <SiFastapi title="FastAPI" />,
   PostgreSQL: <SiPostgresql title="PostgreSQL" />,
   Redis: <SiRedis title="Redis" />,
+  MariaDB: <SiMariadb title="MariaDB" />,
+  Linux: <FaLinux title="Linux" />,
 };
 
 const projects = [
   {
-    title: 'Class Seat Alerts — MNSU Course Notifier',
-    description: 'Always-on course-seat monitoring service that watches sections on the university\'s public course schedule and sends real-time Telegram and email alerts the moment a full section opens.',
+    title: 'Distributed Database System',
+    description: 'Three-node MariaDB Galera cluster that keeps accepting writes with a node offline, with SQL indexing benchmarks on 100,000 synthetic records.',
+    tech: ['MariaDB', 'Galera Cluster', 'SQL', 'Linux'],
+    github: 'distributed-database-system',
+    demo: null,
+    icon: <FaDatabase />,
+    metrics: ['Dec 2026', '3 nodes', '11.11 ms to 0.12 ms'],
+    features: [
+      'Built a three-node Galera cluster and automated setup in a Linux VM',
+      'Verified writes with one node offline and confirmed matching checksums for 100,000 synthetic records across all three nodes after recovery',
+      'Used EXPLAIN to tune 3 reporting queries with covering indexes',
+      'Cut median daily revenue query time from 11.11 ms to 0.12 ms across 21 timed runs per configuration'
+    ]
+  },
+  {
+    title: 'Class Seat Alerts',
+    description: 'Deployed course monitor that sends Telegram and email alerts when seats reopen.',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'Docker'],
     github: 'class-seat-alerts',
     demo: null,
     icon: <FaBell />,
-    metrics: ['Aug. 2026', '143 tests', 'Exactly-once-style alerts'],
+    metrics: ['Aug 2026', '143 tests'],
     features: [
-      'Celery and Redis workers poll 24/7 with rate limiting and exponential backoff',
-      'Exactly-once-style alert semantics: idempotent notifications fire once per closed-to-open transition, enforced by PostgreSQL idempotency constraints',
-      'Redis sliding-window rate limiting to stay polite to the upstream schedule',
-      'FastAPI interface to add, list, and remove watched sections, with watches and status history persisted in PostgreSQL',
-      '143 automated tests covering concurrency and failure handling, run in GitHub Actions CI',
-      'Full stack deployed with Docker for continuous operation'
+      'Polls each section once per cycle across all subscribers',
+      'Prevents duplicate alerts during retries using a PostgreSQL uniqueness constraint and a conditional update that lets only one worker claim each notification',
+      '143 automated tests covering course page parsing, seat availability changes, worker retries and alert delivery'
     ]
   },
   {
     title: 'Secure Transaction Monitoring System',
-    description: 'FastAPI service that ingests banking transactions, scores each against 6 configurable rules to produce a risk score, and raises analyst alerts above a threshold.',
-    tech: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JWT', 'Docker'],
+    description: 'Transaction risk API with 6 configurable rules, JWT authentication, role-based access control and an append-only audit log that redacts sensitive fields.',
+    tech: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic'],
     github: 'secure-transaction-monitoring',
     demo: null,
     icon: <FaShieldAlt />,
-    metrics: ['July 2026', '117 tests', 'Under 1 ms drift'],
+    metrics: ['Jul 2026', '117 tests'],
     features: [
-      'Idempotent submissions guaranteed by a client transaction ID and a unique database constraint, so retried requests never double-process',
-      'Bounded scoring cost as account history grows: the rule engine reads at most 200 rows per account off a composite (account_id, occurred_at) index',
-      'Load benchmark held per-transaction latency flat, under 1 ms of drift, from an empty account out to 3,000 prior transactions',
-      'Schema modeled in PostgreSQL with SQLAlchemy and versioned through Alembic migrations',
-      'JWT authentication, role-based access control (Admin/Analyst/Viewer), and append-only audit logging',
-      '117 unit and integration tests behind a GitHub Actions CI pipeline running Ruff, mypy, Pytest, and Alembic migration checks on every commit'
+      "Limits risk calculations to the account's 200 most recent transactions",
+      'Uses idempotency keys to prevent duplicate alerts from repeat submissions',
+      'Saves transactions, rule matches, alerts and audit entries in a single commit',
+      '117 automated tests, migration checks, Ruff and mypy integrated into GitHub Actions'
     ]
   },
 ];
@@ -74,7 +86,7 @@ const ProjectCard = ({ title, description, tech, github, demo, githubUrl, icon, 
     <div className="project-card-tech">
       {tech.map((t) => (
         <span className="tech-badge" key={t}>
-          {techBadges[t] || <span className="tech-label">{t}</span>}
+          {techBadges[t]}
           <span className="tech-label">{t}</span>
         </span>
       ))}

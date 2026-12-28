@@ -3,7 +3,7 @@ import './App.css';
 import Resume from './Resume';
 import Projects from './Projects';
 import { FaEnvelope, FaLinkedin, FaGithub, FaPython, FaGitAlt, FaReact, FaAws } from 'react-icons/fa';
-import { SiFastapi, SiPostgresql, SiRedis, SiDocker, SiSqlalchemy, SiCelery, SiGithubactions, SiPytest, SiScikitlearn } from 'react-icons/si';
+import { SiDjango, SiFastapi, SiMariadb, SiPostgresql, SiRedis, SiDocker, SiSqlalchemy, SiCelery, SiGithubactions, SiPytest, SiScikitlearn } from 'react-icons/si';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/segni-mekonnen'; // Updated to real LinkedIn
 const GITHUB_URL = 'https://github.com/segnimekonnen7'; // Updated to real GitHub
@@ -20,24 +20,26 @@ const SECTIONS = [
 const TECH = [
   { icon: <FaPython />, label: 'Python' },
   { icon: <SiFastapi />, label: 'FastAPI' },
+  { icon: <SiDjango />, label: 'Django' },
   { icon: <SiPostgresql />, label: 'PostgreSQL' },
+  { icon: <SiMariadb />, label: 'MariaDB' },
   { icon: <SiSqlalchemy />, label: 'SQLAlchemy' },
   { icon: <SiRedis />, label: 'Redis' },
   { icon: <SiCelery />, label: 'Celery' },
   { icon: <SiDocker />, label: 'Docker' },
   { icon: <FaReact />, label: 'React' },
   { icon: <SiScikitlearn />, label: 'scikit-learn' },
-  { icon: <SiGithubactions />, label: 'CI/CD' },
-  { icon: <SiPytest />, label: 'Pytest' },
+  { icon: <SiGithubactions />, label: 'GitHub Actions' },
+  { icon: <SiPytest />, label: 'pytest' },
   { icon: <FaAws />, label: 'AWS' },
   { icon: <FaGitAlt />, label: 'Git' },
 ];
 
 const STATS = [
-  { value: '6', label: 'eval problems authored' },
-  { value: '2', label: 'Django PRs merged' },
-  { value: '260', label: 'tests in CI' },
-  { value: '4', label: 'AutoML frameworks benchmarked' },
+  { value: '6', label: 'AI evaluation tasks designed' },
+  { value: '1', label: 'Django PR merged' },
+  { value: '260', label: 'automated tests written' },
+  { value: '4', label: 'AutoML frameworks compared' },
 ];
 
 function scrollToSection(id) {
@@ -153,7 +155,7 @@ function App() {
             AI Engineer &amp; <span className="accent-word">Backend Software Engineer</span>
           </h1>
           <p className="hero-tagline" data-reveal>
-            Python · FastAPI · PostgreSQL · Docker | Building scalable APIs, ML systems, and AI evaluation infrastructure
+            Python · FastAPI · PostgreSQL · Docker | Building APIs, distributed databases, and AI evaluation tools
           </p>
           <div className="hero-actions" data-reveal>
             <button type="button" className="btn btn-primary" onClick={() => scrollToSection('projects')}>
@@ -177,10 +179,10 @@ function App() {
 
       <section id="about" className="section">
         <h2 data-reveal>About</h2>
-        <p data-reveal>Computer Information Technology student with a Mathematics minor at Minnesota State University, Mankato, most recently a contract AI Engineer at Handshake AI, where I designed benchmark tasks and grading infrastructure used to evaluate frontier coding agents. I build scalable backend systems and full-stack applications with Python, FastAPI, and React, with open-source experience at the Django Software Foundation and ML research leadership at MSU.</p>
+        <p data-reveal>Computer Science student with a Mathematics minor at Minnesota State University, Mankato, graduating in May 2027. Most recently I was a part-time contract AI Engineer at Handshake AI, where I built a Python sandbox that runs and grades the work of AI coding agents. Before that I led a team of 4 in machine learning research at Minnesota State and contributed to Django. I build backend systems with Python, FastAPI, and PostgreSQL.</p>
         <div className="learning-now" data-reveal>
           <span className="learning-now-label">Currently</span>
-          Focused on production systems, REST APIs, and AI evaluation infrastructure.
+          Focused on backend systems, distributed databases, and AI evaluation.
         </div>
       </section>
 
